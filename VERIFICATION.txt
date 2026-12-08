@@ -1,0 +1,645 @@
+Verification record for this repository
+Recorded: 2026-12-08T20:42:14Z, clean build of this project (Mathlib precompiled)
+Lean toolchain: leanprover/lean4:v4.36.0
+Mathlib: v4.36.0, commit fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+
+== lake build
+Build completed successfully (6830 jobs).
+elapsed 538s
+
+== lake env lean Check.lean
+targetStatement : TargetStatement
+targetStatementAllClasses : TargetStatementAllClasses
+def TorusEoA.TargetStatement : Prop :=
+OpennessStatement ∧ DensityStatement
+def TorusEoA.OpennessStatement : Prop :=
+∀ (F : ConservativePair),
+  ExpandingOnAverage F → ∃ δ > 0, ∀ (G : ConservativePair), C1Close δ F.1 G.1 → C1Close δ F.2 G.2 → ExpandingOnAverage G
+def TorusEoA.DensityStatement : Prop :=
+∀ (F : ConservativePair), ∀ ε > 0, ∃ G, C2Close ε F.1 G.1 ∧ C2Close ε F.2 G.2 ∧ ExpandingOnAverage G
+def TorusEoA.TargetStatementAllClasses : Prop :=
+∀ (n : ℕ∞), 2 ≤ n → TargetStatementIn n
+def TorusEoA.TargetStatementIn : ℕ∞ → Prop :=
+fun n => OpennessIn n ∧ DensityIn n
+def TorusEoA.OpennessIn : ℕ∞ → Prop :=
+fun n =>
+  ∀ (F : ConservativePair),
+    ConservativePair.IsOfClass n F →
+      ExpandingOnAverage F →
+        ∃ δ > 0,
+          ∀ (G : ConservativePair),
+            ConservativePair.IsOfClass n G → C1Close δ F.1 G.1 → C1Close δ F.2 G.2 → ExpandingOnAverage G
+def TorusEoA.DensityIn : ℕ∞ → Prop :=
+fun n =>
+  ∀ (F : ConservativePair),
+    ConservativePair.IsOfClass n F →
+      ∀ (k : ℕ),
+        ↑k ≤ n →
+          ∀ ε > 0,
+            ∃ G, ConservativePair.IsOfClass n G ∧ CkClose k ε F.1 G.1 ∧ CkClose k ε F.2 G.2 ∧ ExpandingOnAverage G
+'TorusEoA.targetStatement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.targetStatementAllClasses' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== Source scan for sorry / admit / axiom declarations (only docstring mentions are expected)
+TorusEoA/Planar.lean:155:## Proved lemmas (no `sorry`; axioms: `propext`, `Classical.choice`, `Quot.sound`)
+TorusEoA/Select.lean:739:/-- **Item 3: the last step of `prop:tree`.** If, from some scale on, no root and depth admit
+TorusEoA/Main.lean:10:It is stated as a `Prop`, so that the statement can be audited now without any `sorry`.
+
+== lake env lean Audit.lean (437 intermediate results)
+'TorusEoA.euclNorm_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.euclNorm_add_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.norm_le_euclNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.euclNorm_le_sqrt_two_mul_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.abs_det_le_euclNorm_apply_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.abs_euclNorm_apply_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.abs_log_sub_log_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.TorusClose.trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.LiftMap.fderiv_add_lat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.LiftMap.exists_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.LiftMap.uniform_fderiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.LiftMap.torus_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.near_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.wordLift_toFun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.near_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.abs_det_fderiv_wordMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.exists_pos_forall_of_fintype' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.word_log_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.expandingOnAverage_C1_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.openness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.mem_lattice_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.lattice_isClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.tproj_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.continuous_descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.stretch_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.apply_ne_zero_of_abs_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativeMap.continuous_bundleMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativeMap.continuous_gamma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativePair.wordStretch_tproj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativePair.sum_wordStretch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativePair.expandingOnAverage_of_bundle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.integral_markovDual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.integral_cesaroMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.exists_uniform_drift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.map_cesaroAvg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.isStationary_of_mapClusterPt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.exists_stationary_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.exists_stationary_lift_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.exists_uniform_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.abs_integral_comp_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.le_two_sqrt_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.map_le_two_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.relEntropy_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.exists_walkEntropy_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativePair.expandingOnAverage_of_drift_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativePair.exists_entropy_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativePair.exists_stationaryLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.integral_bernoulli_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativePair.integral_S' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativePair.integral_iterate_drift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativePair.integral_prod_S' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativePair.exists_abs_S_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativePair.le_drift_of_ae_le_liminf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.map_skewSplit_bernoulli' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativePair.measurable_skew' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativePair.measurePreserving_skew' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativePair.expandingOnAverage_of_ae_liminf_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TorusEoA.map_comp_eq_withDensity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.relEntropy_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.sum_map_wordComp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.average_relEntropy_wordComp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.cross_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.exists_unit_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.euclNorm_apply_le_decomp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.vector_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativeMap.abs_det_fderiv_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativeMap.inv_bundleMap_bundleMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativeMap.bundleMap_inv_bundleMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativePair.average_relEntropy_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.sum_mul_log_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.shannon_sub_shannon_map_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativePair.section_zero_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativePair.exists_stationary_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.tendsto_integral_abs_cellMean_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.tendsto_partitionKL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativePair.wordDer_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativePair.logNorm_add_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativePair.exists_abs_logNorm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativePair.topRate_skew' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativePair.measurable_topRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativePair.ae_tendsto_topRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativePair.S_eq_stretch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativePair.isStationary_map_fst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativePair.ae_le_topRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativePair.wordDer_prefixWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativePair.expandingOnAverage_of_criteria' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.measurableSet_cellIdx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.dist_le_of_cellIdx_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ncard_grid_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.dist_toDir_apply_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.average_partitionKL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.mul_walkEntropy_le_of_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativeMap.bundleMap_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativePair.bundleMap_wordCM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativePair.inv_wordComp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativePair.entropyUpperBound_of_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ncard_dirIdx_image_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ncard_baseIdx_image_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativeMap.exists_lipschitz_derT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativePair.eventually_log_preimageCount_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativePair.norm_inv_derT_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativePair.finite_word_bound_of_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativePair.finite_word_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativePair.entropyUpperBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativePair.expandingOnAverage_of_twoCriteria' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativePair.map_inv_bundleMap_of_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativePair.map_signedCM_of_commonLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.measure_badSet_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ae_measure_ball_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ae_exists_doubling_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativeMap.map_bundleMap_compProd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativeMap.condKernel_map_bundleMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.norm_prod_sub_pow_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.iterate_returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.measure_goodMaxSet_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ae_tendsto_mean_osc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.abs_setAverage_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.integral_Gf_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.mem_span_of_trace_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.false_of_invariant_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativePair.returns_iterate_torus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.integral_comp_clmDir_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ae_tendsto_mean_osc_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.false_of_integral_invariant_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativePair.ae_not_returnsAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativePair.noCommonLift_of_returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.measure_many_hits_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.norm_prodMap_le_of_stretch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.integral_sumC_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.tendsto_freeWalk_not_escaped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.StoppedWord.freeWalk_stopsAt_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativeMap.exists_local_dist_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativePair.exists_card_nearReturn_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.OrthIncr.kolmogorov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativePair.measurePreserving_revMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativePair.two_freeStretch_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativePair.freeStretch_max_ge_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativePair.signedCM_redWord_derT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativePair.exists_redWord_eq_drop' depends on axioms: [propext, Quot.sound]
+'TorusEoA.ConservativePair.freeStretch_eq_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativePair.mem_slowStop_of_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativePair.tendsto_integral_slow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativePair.tendsto_blockLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativePair.measure_hit_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativePair.tendsto_nonmarks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.point_density_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.point_density_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.abs_det_exp_traceless' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.affine_vector_density_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.affine_vector_density_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.law_after_suffix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.Deletion.delete_eq' depends on axioms: [propext]
+'TorusEoA.Deletion.isolated_occurrence' depends on axioms: [propext]
+'TorusEoA.Deletion.delete_eq_kept' depends on axioms: [propext, Quot.sound]
+'TorusEoA.Deletion.product_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativePair.integral_nonmarksW_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativePair.tendsto_nonmarks_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativePair.integral_good_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativePair.tendsto_integral_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.frameHaar_eq_pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.frameHaar_rmul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.frameHaar_lmul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.frameHaar_box_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.measurePreserving_point_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.frame_density_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.frame_density_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativePair.exists_reduced_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativePair.countable_not_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativePair.measure_singleton_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativePair.ae_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.trace_pow_eq_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.resPoly_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.frameHaar_trace_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.frameHaar_badDet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.frameHaar_resonance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativeMap.toStep_eq_of_tproj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.run_map_toStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.FactorScheme.run_expandStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.FactorScheme.delete_pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.FactorScheme.delete_pointwise_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.FactorScheme.frozenUS_toStep_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.FactorScheme.frozenVS_toStep_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.FactorScheme.far_piece0_of_far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.FactorScheme.far_preS_false_of_far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.FactorScheme.delete_pointwise_signed_of_far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.FactorScheme.delete_pointwise_of_far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.paramLaw_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.paramLaw_eq_lintegral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.delete_prob_lintegral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.delete_prob' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.measure_pi_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.delete_prob_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.volume_fibre_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.factorLaw_map_toEB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.factor_terminal_test_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.short_product_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.lc_drift_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.localControl_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.localControl_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.localControl_deriv2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.localControl_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.FactorScheme.delete_pointwise_multi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.FactorScheme.delete_pointwise_multi_of_far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.FactorScheme.multiU_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.FactorScheme.multiV_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.FactorScheme.delete_pointwise_multi_none_of_far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.FactorScheme.measurable_signedCM_torusMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.FactorScheme.measurable_signedCM_derT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.card_le_of_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.exists_three_secants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.exists_three_secants_euclidean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.FactorIndex.five_le_l_of_size_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.FactorIndex.five_le_l_of_size_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.FactorScheme.factor_torusMap_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.FactorScheme.factor_derT_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.FactorScheme.multiU_act_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.FactorScheme.short_scheme_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.FactorScheme.dist_chi_gt_of_private' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.trace_decomp_of_det_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.sqrt_one_sub_det_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.pivot_box_diam' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.step_matrix_decomp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.OrbitGraph.card_image_le_card_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.OrbitGraph.card_vertices_le_card_edgeSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.OrbitGraph.exists_cancel_stepProd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.OrbitGraph.stepProd_mul_eq_pow' depends on axioms: [propext, Quot.sound]
+'TorusEoA.OrbitGraph.card_edgeSet_configGraph_of_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.FactorScheme.multiU_derT_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.FactorScheme.short_event_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.FactorScheme.letterFarChi_of_private' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.FactorScheme.short_private_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.OrbitGraph.card_inner_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.OrbitGraph.exists_period_of_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.OrbitGraph.exists_cancel_winding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.OrbitGraph.exists_cancel_winding_stepProd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.OrbitGraph.exists_period_edges_of_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.OrbitGraph.exists_cancel_winding_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.exists_core_centre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.FactorScheme.short_private_bound_fin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.FactorScheme.short_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.tuple_product_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.tuple_product_bound_torus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.FactorScheme.tuple_scheme_bound_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.FactorScheme.tuple_private_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.tuple_box_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.tuple_box_torus_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.FactorScheme.mem_relaxedSet_of_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.FactorScheme.paramLaw_bad_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.FactorScheme.contractNet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativePair.tupleRivalsHolds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativePair.earlyPrivateHolds_of_rivals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.lintegral_pow_le_of_prob' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativePair.noNegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.FactorScheme.noNegative_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.FactorScheme.tuple_scheme_bound_multi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.FactorScheme.onestep_edge_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.FactorScheme.gridjets_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.FactorScheme.gridjets_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.FactorScheme.exactSol_subset_gridUnion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.FactorScheme.paramLaw_exactSol_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.FactorScheme.ae_not_exactSol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.FactorScheme.ae_not_hasFiniteJointOrbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativeMap.fix_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativePair.fixNondegenerate_of_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativePair.exists_selectWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativePair.treeLossBound_of_noSelect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.le_const_mul_pi_of_rect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.FactorScheme.gridjets_union_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.FactorScheme.exactSolIn_subset_gridUnion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.FactorScheme.ae_not_exactSolIn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.isClosed_resCycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.FactorScheme.factor_ne_of_private_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.FactorScheme.tuple_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.FactorScheme.letterLipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativePair.selectTest_round' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.FactorScheme.treeLossBound_ae_of_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.pi_resCycle_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.FactorScheme.ae_no_resonant_exactSol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.FactorScheme.graph_ae_of_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.factorPoint_ball_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.FactorScheme.point_scheme_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.FactorScheme.point_scheme_bound_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativePair.derT_take_eq_stepProd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativePair.degenerate_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.FactorScheme.graph_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.FactorScheme.free_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.FactorScheme.noNegative_ae_of_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.FactorScheme.relaxed_test_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.FactorScheme.treeLossBound_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.FactorScheme.noNegative_ae_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.FactorScheme.signedRivals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.FactorScheme.Z_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.FactorScheme.bridgeAt_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.FactorScheme.box_ae_of_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.density_of_schemes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.target_of_schemes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.FactorScheme.expanding_ae_of_noCommonLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ae_frequently_half_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.FactorScheme.local_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.FactorScheme.localNet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.FactorScheme.box_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.norm_sub_fderiv_comp_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.norm_fderiv_fderiv_comp_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.norm_sub_fderiv_compList_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.norm_sub_fderiv_inv_le_of_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.norm_symm_le_two_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.IsFlow.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.IsFlow.add_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.IsFlow.apply_of_notMem_tsupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.IsFlow.apply_eq_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.IsFlow.continuous_param' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.FlowStatement.exists_isFlow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.exists_separated_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.exists_three_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.FactorScheme.frequently_three_jet_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativePair.returnsAt_of_scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.InfiniteComp.NearIdSeq.tendstoUniformly_fwd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.InfiniteComp.NearIdSeq.contDiff_fwdLim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.InfiniteComp.NearIdSeq.norm_sub_fderiv_fwdLim_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.InfiniteComp.NearIdSeq.fwdLim_eq_tail_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.InfiniteComp.NearIdSeq.norm_fderiv_fderiv_fwdLim_comp_sub_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TorusEoA.contDiff_hamX' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.trace_fderiv_hamX' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.hamX_of_sqNorm_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.fieldE_core_mulVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.fieldB_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.fieldE_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.InfiniteComp.NearIdSeq.fwdLimHomeomorph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.InfiniteComp.NearIdSeq.contDiff_bwdLim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.InfiniteComp.NearIdSeq.abs_det_fderiv_fwdLim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.InfiniteComp.NearIdSeq.bwdLim_add_lat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.InfiniteComp.NearIdSeq.fwdLimCM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.InfiniteComp.NearIdSeq.continuous_fwdLim_param' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.Khat_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.norm_fderiv_fderiv_Khat_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.perLift_eq_resc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.factorCM_eq_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.factorCM_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.factorCM_disp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.norm_fderiv_factorCM_sub_id_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.FactorScheme.returnsAt_of_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.FactorScheme.noCommonLift_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.FactorScheme.expanding_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.target_of_kingman_of_schemes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.Colours.disjoint_supp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.Colours.FactorHyp.nearIdSeq_colourMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.Colours.FactorHyp.nearIdInv_colourMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.Colours.pairwise_rank_slotList' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.Colours.rank_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.norm_factorCM_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.norm_fderiv_factorCM_sub_id_le'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.norm_fderiv_fderiv_factorCM_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.lip_fderiv_factorCM_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.continuous_factorCM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.factorCM_toFun_add_lat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.factorCM_mapsTo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.factorHyp_factorCM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.nearIdSeq_factorCM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.nearIdInv_factorCM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.Construction.Data.sel_frozen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.Construction.order_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.Construction.Data.piece_frozen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.Construction.Data.piece_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.Construction.compList_band_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.Construction.fwd_colourMap_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.Construction.tendsto_compList_seq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativeMap.exists_C2_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.c2Close_fwdLimCM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.exists_eps_c2Close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.Construction.Data.measurable_toFun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.Construction.Data.measurable_derT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.Construction.Data.measurable_inv_toFun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.Construction.Data.measurable_inv_derT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.Construction.Data.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.Construction.Data.deriv_lip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.Construction.Data.decomp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.Construction.Data.prefixList_eq_scheme' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.Construction.Data.sel_toFun_eq_above_comp_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.Construction.Data.derT_prefixList' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.Construction.aboveMask_eq_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.facScheme' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.exists_scheme' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.Construction.Data.motion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.Construction.Data.factor_disp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.Construction.Data.partial_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.motionHyp_facData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.target_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.opennessIn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.Construction.Data.contDiff_truncCM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.Construction.Data.eventually_c1Close_truncPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.Construction.Data.exists_expanding_truncPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.facSchemeOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.exists_eps_truncPair_expanding_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.CkCompose.norm_iteratedFDeriv_fwd_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.CkCompose.norm_iteratedFDeriv_comp_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.CkCompose.ckClose_fwd_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ConservativeMap.IsOfClass.exists_Ck_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.Colours.norm_iteratedFDeriv_compList_sub_id_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.Colours.FactorCkHyp.norm_iteratedFDeriv_colourMap_sub_id_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TorusEoA.Colours.FactorCkHyp.norm_iteratedFDeriv_colourInv_sub_id_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TorusEoA.Colours.FactorHyp.toCkInv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.FlowSmoothStatement.of_isFlow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.contDiff_infty_Khat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.norm_iteratedFDeriv_Khat_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.contDiff_infty_factorCM_toFun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.contDiff_infty_factorCM_invFun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.norm_iteratedFDeriv_factorCM_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.norm_iteratedFDeriv_factorCM_invFun_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.isOfClass_truncCM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ckClose_truncCM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.densityIn_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.smoothFactorFacts_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.target_all_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.ckClose_two_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.targetStatementIn_two_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.Birkhoff.setIntegral_nonneg_of_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.birkhoffBounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.KingmanProof.block_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.kingman_of_birkhoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.kingman' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.target_C2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.target_Cr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.UnitFamily.bound_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.UnitFamily.norm_fderiv_fderiv_K_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.UnitFamily.norm_fderiv_fderiv_Kinv_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.FactorSmallC.toFactorSmall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.c_mul_ampD_le_tenth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.target_C2_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.target_Cr_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.flowFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.GenFactor.det_fderiv_genK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.GenFactor.genK_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.GenFactor.genK_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.genFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.targetStatement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusEoA.targetStatementAllClasses' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== SHA-256 of the sources
+37e84df9abd4b7e6f75e7073a2abbf70ddebb07e7a3a76bc5d7390234242c52c  lakefile.toml
+582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  lean-toolchain
+bb0f3a13003e08bacef567f4de7ed7e8a21754cf735fee9aaa38b74406e761b1  lake-manifest.json
+5db8692bb4433b2f944a21c4b613d640c8fc7fdae834be3dd314da8cf48e966f  TorusEoA.lean
+7948fb479af101fbb8144d552dcc3b5f86dee61dc2d66e6b50f7e31f52eb2448  SurfacePaper.lean
+4917bfabf6ece80e6d25c6d59fe2269042b473d9fc5281d023bfbb5a83281a76  SurfacePaper/EntropyVariation.lean
+bdee1d977edd7004452bcbe69d8f05bea48f9fb379f21c41a92d7f560cf54834  TorusEoA/AffineDensity.lean
+fa31ea572bb97d5919ac5af59477dead72bfd135f98a8615f066948c10627576  TorusEoA/BaseCount.lean
+c3fe5dc131c20831e14731defeba414c2a2b54112d37b4a15de89674230fcb05  TorusEoA/Basic.lean
+b9727b248ea8e40f9bbd9c43c4ae9ad4a88a1ab9d2a48c9a56952f32cb9bdbab  TorusEoA/Birkhoff.lean
+33c4af62ecc66377e6e6cb0dab192b935c058a3894809a7bd2aef14d06c240bf  TorusEoA/BirkhoffStatement.lean
+1a1e13f841c78fad75c9dd9a0412c3d1259e9c00fa3d74069a983a6385ea83f9  TorusEoA/BoxProp.lean
+dea4cdeab6a6309d45bde4c5fc88e8e096e1d5aaa8396bef785b67a445b2de8a  TorusEoA/Bundle.lean
+6781f8220841f2b8e39802768b02b04acc3aaf1b859cd0167b8c5575781a3775  TorusEoA/BundleEquiv.lean
+1d930b525450600f34ce20076069aac2219f7fbfb112a7b02cc9cad0423a9356  TorusEoA/BundlePartition.lean
+4267742a85835da290459e0f35c1de5376b4fa69063aba812b186fbd4df7c37c  TorusEoA/CellCount.lean
+de39a0960251a92763141177f5a6931669105b8f519e29d39ba58137fde17ee2  TorusEoA/CkCompose.lean
+c2b9c3a5d036b1faa3efeabc8bbc9826e4e7925aee2b540c33f9a9d7dd5ce74f  TorusEoA/Closeness.lean
+745f2a86907203243b0591cec6300db31ac5a08dc7d7ae0a0311f9e862dd48e3  TorusEoA/ColourCk.lean
+eb497fa8673ce7edb3f1a7b9646cc8563cd435d91138af19571eb551096a7557  TorusEoA/Colours.lean
+1c8edd450b954b89a216e4a618f73ee5536b3f064610629735d7cd0518cd446b  TorusEoA/CommonLift.lean
+73d2f16e6ff287d15922aabe85d17b7b1f5d61636e388a38d5a0e42e423efea8  TorusEoA/Construction.lean
+9ab38dcea85e924f6967f601a38f2329e58dea7e6d112eb8a4d08122058d48d4  TorusEoA/ContractNet.lean
+ecf94d5957223c6f9187a4f1e65ad3648bbc394d5be5c94ad8ac7fdb0d0d367b  TorusEoA/ContractNetStatement.lean
+01365818c7a1d021cf3989e67e0da34bde26199ff1e0fdb4b00255d696ab62a3  TorusEoA/Criterion.lean
+8092c9743f70304b4df94613fd247a7687c198cc78dd6691a6f33c315a958a75  TorusEoA/Decomp.lean
+2d5b8c746c7113e8b9282d8c2955ae337106e601bea62bffc84dcc7f0d2c8e84  TorusEoA/DecompProof.lean
+27892c995d938b4ec7b9bb8ff9155e2b8a2b7ce1d9984e767b698771ad33b24e  TorusEoA/DeleteMargin.lean
+0dcfaf8ed74cca9f4bb7940c4d79945afd0efecd0a18d2c6a20b92fe76cb5fcb  TorusEoA/DeleteProb.lean
+0e97273c5685e947027724c6217660d1eae4677d52971baa546d35c3c85b505e  TorusEoA/Deletion.lean
+3afd030537b017bcfa4cdee2dcef9aa1c843d4b8ccb06dc8f965f4a1a3cfa634  TorusEoA/Density.lean
+94f1ff658e52db88a59c334e65c2f5b6b023d55956b7de038d5b9526303b7eab  TorusEoA/DerivLipschitz.lean
+fcaf20d297757131c81fcaad5a4c78345084d449767a2f98b3105f7b3e7fcc49  TorusEoA/Dichotomy.lean
+f3a5d29d701a9012a111c3147a9fcedb262b55990eab2961f9b264741249cfed  TorusEoA/Differentiation.lean
+f88b7b3ea9297a4c05f0d81723483cefc9dcd09b2617ebd337ae9eadf301cc45  TorusEoA/DirCount.lean
+d23b5d97bee415741c8bb0485e5fef9685129f204eabae235d8edf63c12528c2  TorusEoA/Directions.lean
+0c1fdda3ae990297218e8e3253c1af2746e1f395fc620e6647fd87035833e302  TorusEoA/Disintegration.lean
+a210607c454298bf9cafb95e529da6e0075c01bf54f61b5ac52fbed10e51510b  TorusEoA/Disks.lean
+a5add17856c8966bbace567f5d438ef579b90ecd835a48b697727f6e7a212d0f  TorusEoA/EntropyAdd.lean
+f6f295764f6e3e75bcddf4741bbc5d6ffb6af3bedbdd6b9ed45c0108e11d2a8c  TorusEoA/EntropyBundle.lean
+bd9cd1524b3109ec4ce1159ac7bf081ba7c800c3a7d6a0f7d95cc50b2968d529  TorusEoA/EntropyLimit.lean
+2ebe0a6688a04922d5d0772fb1394b1cc245a7bdfc61d6ca336d06300b393aab  TorusEoA/EntropyLower.lean
+f865ed72fc5f1561f8055ad0b07ea4c2a54b86a1479fdf36f7d645265aa04d1b  TorusEoA/EntropyUpper.lean
+f411eb2877fbf87240875fc3efa80e152ffabe140efae81e6bf5581cfa191dd7  TorusEoA/Exclude.lean
+34cd2fb3bae78f4915d2d91c2f7e29bb0d28f63a9a764868044231fac39b8977  TorusEoA/ExcludeAverage.lean
+e8198bff8c5ada6a5a19ed0a72770b9f9ecf4cc42d2bc2ccae6e7657b3f63ea5  TorusEoA/ExcludeFinal.lean
+1b3129049c52c126d4a83d6f4bbdc409217655f1abd5cf722b540f4503145547  TorusEoA/ExpandingAE.lean
+655db24ac3af4fcbe414aa1762018d8c39f7296f881b77367878b51d88d5cee1  TorusEoA/Factor.lean
+eba5cb997561a3d50fd3a90c14b513af9d1c382306f546def0edd70fe7d05b87  TorusEoA/FactorBounds.lean
+d8a4f6f035f577b7af5b742622d8787f912fde83e482a973c408a675e6c7c354  TorusEoA/FactorHypInst.lean
+d4db6c40c3e24222b189da71a987e8284baa73998b845aff7a35963e1b4b8242  TorusEoA/FactorSmooth.lean
+808d168e1e3536902419d6a0972d72e4f266a5405937dcdf362e6b20ed1ca69e  TorusEoA/FactorTorus.lean
+b6e5a9e130f5e9129afb60bed60bf1f881cda79f29634f1b52a0f4f94c8011b1  TorusEoA/FactorTorusSmooth.lean
+9a0c0b4069d7032d7920c11f5e254f1261c84323a4aea8376c77123ba42a614e  TorusEoA/Final.lean
+a13d8a626c0a9651427b4b3e51f2744458ee44f8605708e10a4f5ea58d4b01a2  TorusEoA/FinalCr.lean
+79a4d797c8d41049722982b168387c19adab527193478bd1338a04858f89a55c  TorusEoA/FiniteWord.lean
+1179dd6f7b48034b384f6344ab9af76147b9185e67f14bc68ca61bc789f7b9b4  TorusEoA/FixFinite.lean
+2928c014955e2b479f539c90277185b5e13e60fc7b795b8f398a57941c745c3a  TorusEoA/Flow.lean
+fae28ba2c1022b8c5d1998128555fcea71f35e7b202d795e2d312f330ea6f86f  TorusEoA/FlowFamily.lean
+0213ec9c994a855bdede5acd30b64865722203267cc6d032c46ca0280d2d2888  TorusEoA/FlowSmooth.lean
+8df399afbe30c7f32d0082826371f6b42a97c3fd7290863fb8acaadcf19fe820  TorusEoA/FrameBound.lean
+e341030d7bbbd5c7114123b33961daaa44d5afa1d7cd95fff6dd653bbaa82650  TorusEoA/FrameDensity.lean
+b4ce023734b8e7aa43d75dca47dd82d76abe337bb809c79d4b4ef8993097246b  TorusEoA/FreeWalk.lean
+1971a14774d1e4a555bb9f64687aae77d9c6f65f323cc8d35e43bd0d000153a0  TorusEoA/Freeness.lean
+f904fd57945e0345ac41fb33620c43072e8c55c251ea184fbe6a1a508f0ac064  TorusEoA/FrequentlyGood.lean
+02d692950f29e2c59258bfdc3cff2c9f85d6b2526a08f12961e4adaee4622106  TorusEoA/GenFactor.lean
+56ec1bccbf0f16d05060c7f35444bc265ebe8685bb4f19e85a782ea6f220edbc  TorusEoA/GenFactorBound.lean
+d7979297e6415b70f553783f7a8f57d62adb86831bafeb0c9bd24f398f170285  TorusEoA/GenFactorDef.lean
+25abc1af9cdbcb69996bb7a34575a218bb3ce38eee74a91dcad07f02e29b8476  TorusEoA/GenFactorFamily.lean
+bb8fcfca59d33cef15db1e627cb81ca50c1f394eeceb9639c76f6f64fab75060  TorusEoA/GenFactorSmall.lean
+ba2986fd0188b9d4cd8ee6ffe38d2b9a231f760904ed99ed0e57ad501e2114db  TorusEoA/GenFactorUnit.lean
+ec008a559d494dec47dce8880bd3fe25d48003a9d3e70f594913243b78b851b3  TorusEoA/GraphAE.lean
+b01732edf8d681d56cda48ef96a25531070e910eb68b25548f0669ec9653292d  TorusEoA/GraphBridge.lean
+2e730db16e275972ede534bbaf03a8bcee0808b91583390e9d0c52581ed2bee1  TorusEoA/GraphFree.lean
+6f3faca20aea89abc3f38aeefca54ad3cb3f43a4ae8b505b764984412d4a87d5  TorusEoA/GraphGrid.lean
+7ccd876367b124d589a3a6765842abfb7d62a6e33e08695f5605bb7b6b681b3f  TorusEoA/GraphNondeg.lean
+3c95407878c7f32847c23a9ddcef9ef29d4b864cafdd6e7b37011a106f054f40  TorusEoA/GraphResonance.lean
+c8139cdb1bd31a1ed6576d68980408c96031770a16290108461fee57c66117b6  TorusEoA/GridCount.lean
+25000abb5a574c3ca7f06b260b7294505e238fab269cf18b705baa0f3a78cd0a  TorusEoA/Hamiltonian.lean
+a3bb3b9036660a326faab184d6de478d85da228fa80cf88c2e67afb756d261fb  TorusEoA/InfiniteComp.lean
+82723162487c21ce9572730202c0419eec88b1b466ce1b98268b0114fd4e22c1  TorusEoA/InfiniteCompInv.lean
+6c625ba415537fc58e06e42f25b9c7b227371be7e9156131401c98f7ee0979a0  TorusEoA/IterReturn.lean
+bd853a1cef392bdcc44617a269f457fccca32539a93c99d2acb405517a4a5930  TorusEoA/Kingman.lean
+e860cf7755e3c8a2cc0d3eeb33642dd5933acdb1430a75ed478b6e8b781118a3  TorusEoA/KingmanFinal.lean
+7b042ab22a588b2172106adaa4e35c4c7d9e67a6c314a40d9a5e28d67a030875  TorusEoA/LiftMap.lean
+b7ef9ad236c9daeaedd4ad133fb3a053d1e25b169886a795948aef56e216d9fe  TorusEoA/LocalControl.lean
+cc638aa422f081a01ca0409502492db12e0e6b20b75b5f207f7aaa01db489523  TorusEoA/LocalNet.lean
+b5c566877a3c259079e046ccae717decdff614ca4e8c8d3f6c77a2348588d311  TorusEoA/Main.lean
+33c8b1ab8ac5fded269ef1d42aca9971c4bf99d20695fb298646772b1f552cfd  TorusEoA/Markov.lean
+8dbf6c8a8eefc352e3d363cd6b88fa36609dfe2002309a94f7c7ca4f17dd6047  TorusEoA/Marks.lean
+a68c63fef1ee011c35ebb9e21baf234e605f8d79c41e2a085ec2db10350a93a2  TorusEoA/MarksSigned.lean
+4d73e295e1f259a70a81bc166349281c38adf171db734fa660f85fa23bc655f7  TorusEoA/MotionBound.lean
+8bc5c71ed05fb49cbfc7ccc69daace9be27668a52158a40c9145fc7f73a2f585  TorusEoA/NoNegative.lean
+4d519630e1eab8e800e53cf5b2f21af159003696735444785e35c5fc9aef45a0  TorusEoA/NoNegativeAE.lean
+641e74430c121bf76367cfe65bb6bcca02a2038e280c28e9544c4a1f09f42fc4  TorusEoA/NoNegativeFinal.lean
+b1776eee9d66fc243c8d9aafc7ff8f8abfa1b5cbaad64ad0abd095473d1ab3e6  TorusEoA/Openness.lean
+09ed6ec47a98a026d2827a9a4a2f8b731a21af4cbf782bc9a2a121ed0bb6f4e5  TorusEoA/OrbitGraph.lean
+41c02cbcf29624618fd5c2921fe73d70760f382570948b31dd3e74f2281c0d06  TorusEoA/OrbitTree.lean
+d7dedbea9dc47cabfcc77960d0f01f71a82bb50063f7453dbdc8a22019bad7f2  TorusEoA/PackReturn.lean
+37c8a5267dfc97e5b20115c3acb2dc14d0e62bb33ae8dfd77e4286863ed74eea  TorusEoA/PartitionKL.lean
+53a78e5d6d16d8be31749a53af7d70cc2bdd34c703e68c10829651d585088ca1  TorusEoA/Planar.lean
+15c65c8826c4082b645178fbaac8ceddb7df6883e2b7b9320fff30653423ffd1  TorusEoA/Rates.lean
+86b4e24907ed764512dd1565012065d301875f7900fe12924539125c2c4a0437  TorusEoA/Reduce.lean
+025d809a2dd4c273b166ac620b9db82eb0c8500af66d848608d233598c27f2bb  TorusEoA/Regularity.lean
+0582a60b62cd118ab64f69342aa522ad7bf815e1e84ad381af9935900ca4754d  TorusEoA/RegularityConsistency.lean
+01e367a44d6f3ce585df891f69e91bf9e2ed8c65efe633008dd07893ef58142e  TorusEoA/Resonance.lean
+bc0bab01c115ecce626fc8b6839e3d2fd39e4ca46bafab730e88f502ab2616bc  TorusEoA/Restrict.lean
+aaab8ddb198befb37dd3985d9e71c95d1ede8373f090fcf89362ff9b901e154a  TorusEoA/Returns.lean
+55aec7ed9e279c55405fc245fdab711b706aca90ea177d46984d2ec47b9a54b7  TorusEoA/ReturnsFinal.lean
+25160fd19d154adde701618b585b22917fef035338b96ac44b56558a3312853e  TorusEoA/ReturnsIterate.lean
+0b0d34732d60074a3489a8761b17ad7e5222f8d8cfcdb9fbafb5d70494a3f064  TorusEoA/ReturnsMatrix.lean
+2994a8b1feff070db990df75a35280468aaef402c4e4f8128f5bf2235c2e7f2e  TorusEoA/ReturnsProp.lean
+c055547f904a1dfbb159774d051108024bdfd7e16c27f7b4b430c60dec131efa  TorusEoA/Reversible.lean
+a48e39da0820cf36f5a3f4229660c4ad05b876b8e5edd99bff47386f63b47c01  TorusEoA/Rivals.lean
+b6db0bf3782bb5f0655736d00a0241b2a1b65e7e7db13c8eee3ab4ec6bde5c15  TorusEoA/SL2Invariance.lean
+925d68fb058388a231e84c5b61aacb7d2140caca1e855c41a8c2b6c3ed9f3f3a  TorusEoA/Scheme.lean
+da9a6f22a06eea500645ae69860ce627fa1354189843673a883872cdfbd73fa4  TorusEoA/SchemeDeletion.lean
+60c180559267a6d5325ecd5cbf77a575fb09b3a9aae00a38e46dd830e3c3b2b6  TorusEoA/SchemeDeletionMulti.lean
+5610e7ad1bdc8834b0a9ccc7fa4b96e93e3dff566f88cf4de1fca0e665236dfd  TorusEoA/SchemeFields.lean
+4ac633d8fc5eec08774b42b2961201724c39bb04e8079624c92151c3f994af07  TorusEoA/SchemeInstance.lean
+725b45bf1d597b09288fd15a97560cd7198b79498af65200ec22676452b85e02  TorusEoA/SecondDeriv.lean
+87fc82640a59073006b375c2282b5d720fee168b78aeadb720edd83a11afe24c  TorusEoA/SectionThree.lean
+af55d902504183e4f0ecfd0dfd0391e671e8ff8449aee220e768eddcfb3f2ebf  TorusEoA/Select.lean
+d683a80a863d0c81b0314c0764184b6d28b1c6484a6dd4873b457f1ce4f49846  TorusEoA/ShannonCount.lean
+b08a6bbe7aecefeebc74606ee7b251a20604a0bc1c079d39075cdaf2151ff6b7  TorusEoA/ShortLemma.lean
+2bbb9ca4e11f489781f8c45dc070bd6475c16d4917e887cf87e42fa0e49f6887  TorusEoA/ShortLemmaFinal.lean
+2c466a4ec2753fda3f8e65d51a0e9c76347cff9e81b7ca37a1ec2febf08fdc79  TorusEoA/ShortLemmaMain.lean
+8d0233b80ff30420d4c699bc22c8ac2506ed4351e3be8eca506dcf28ac5b5e52  TorusEoA/SignedWord.lean
+d311b887fd64e8643b3aaa92379233e7926803b0b1066ce710a5bb6942f44599  TorusEoA/SkewProduct.lean
+6d54c790413c13cafbacbdb58183f39a01ddbce5e2c7ca6cd72c024ef6f10120  TorusEoA/SlowProp.lean
+06b52e65c27e5863503f10177c4b969d9925bc7a1611c45f71fe7c4a23f9db9b  TorusEoA/SlowWords.lean
+716627e3ca4e806d1ae27c1e10bd5efcacc4ab935f8951e7a3f7760e61233dc8  TorusEoA/Stationary.lean
+9bff371fb192bf16f33164ceb519e4a5f8c7e72f49523173e444c90c554dad78  TorusEoA/StationaryLift.lean
+019163868bd405fbb1d677bf65c890f82c6d038fb9fdeb8902b2bad28a6a9c6f  TorusEoA/StoppedWord.lean
+f1a1060ba99839e5efa3424b9ac7b5d7dca8827fb996fed496979dc3a0e15d07  TorusEoA/TargetFromScheme.lean
+da2811ecc978ad5c03169edc93f18625d78d307942d6d5269a38ca8dc3b21ae4  TorusEoA/TreeAE.lean
+150fd4d9c9eba997f90cfaeb2fc986963a712b5c3cb911698de5599c5069986c  TorusEoA/TreeBound.lean
+09a8c75d4f27ea729814fef6cc0e094a755ce871762cf0a58b6c1eade9690cbd  TorusEoA/TreeFinal.lean
+8ac69907279a9f3874ea32c0d56d2306bf9aaed881b489942dd72dcefc018854  TorusEoA/TreeLoss.lean
+0ef98e5cff8c08606fa52dd7e1f484d5355465426ccce3f6ead68b377f71103b  TorusEoA/Truncation.lean
+2b9e5835081bb50d845e692f3848cd5e8d082aed55aaf8b51c9c136db9b52303  TorusEoA/TupleLemma.lean
+f1d3a4f145cf02d683ec38a172435b0f5723b15c57a36e815a101de0569e37ea  TorusEoA/TupleLemmaMain.lean
+6bbfaab66c3a5aba0e62e3eb33489bdca5030bdf8c4dfdfc30a40fef7b88eaeb  TorusEoA/TwoCrit.lean
+ebc015b1333f3bcb69dff77a9b58a7b4e2f9da8af02094afb01a4b53bc40d42c  TorusEoA/Unconditional.lean
+fa2ca9e9cd37f35c18e0aab5cfb3227926d563b50f5732baff5b11b8cd150aee  TorusEoA/UnitFamily.lean
+3c0b9073931f345914435a866320a5cc878b81ac134f76615ff9a28941370b6c  TorusEoA/Walk.lean
+bd8a465948c0f3776457aff9124907bd211a79f049f286e722ce73fce59ad767  TorusEoA/WalkPrefix.lean
+08bba784a3fc570584e7df45c2dcd5772c8016a6acac18d01630993b8629db45  TorusEoA/WordCM.lean
+e44f2cb436087e7e0c9e1fb1703d21d1db27ef887737ed65172b4de54d9307f5  Check.lean
+a42833a555a95e82d02f785b641dc0946aca1b5e8debc8fe283fb2a10a7ff1a0  Audit.lean
