@@ -1,6 +1,6 @@
 name = "eoa"
 version = "1.0.0"
-defaultTargets = ["TorusEoA"]
+defaultTargets = ["TorusEoA", "EOA"]
 
 [[require]]
 name = "mathlib"
@@ -12,3 +12,6 @@ name = "SurfacePaper"
 
 [[lean_lib]]
 name = "TorusEoA"
+
+[[lean_lib]]
+name = "EOA"

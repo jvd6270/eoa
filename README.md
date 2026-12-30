@@ -82,12 +82,14 @@ and fails unless both theorems use exactly the three standard axioms.
 | `TorusEoA/` | The formalization (about 140 files). Definitions to check: `Basic.lean`, `Main.lean`, `Regularity.lean`. Final theorems: `Unconditional.lean`. |
 | `TorusEoA.lean` | Imports the whole library |
 | `SurfacePaper/` | One small auxiliary lemma (a total-variation bound) used by the entropy argument |
+| `EOA/` | Finite-alphabet drift, tangent and cotangent criteria on closed manifolds, and the torus coexpansion corollary |
+| `CheckManifold.lean` | Definitions, statements and axiom audit for the extension |
 | `Audit.lean` | Axioms of the intermediate results |
 | `VERIFICATION.txt` | Output of a clean build, the checks and the audit |
 
 ## Scope
 
-The formalization covers expansion on average. It does **not** cover:
+The generic expansion theorem in `TorusEoA` excludes the following cases.
 - other weights `p ≠ 1/2`;
 - Hölder classes `C^{d,θ}`;
 - the hyperbolicity, random-stable-direction and stiffness conclusions of the paper's Theorem A;
@@ -97,3 +99,31 @@ The proof follows the paper with one change, described in `PROOF_MAP.md`. The lo
 perturbations are built from generating functions instead of Hamiltonian flows, because Mathlib
 does not yet have smooth dependence of flows on initial conditions. The two constructions have the
 same properties.
+
+## Stationary criteria and coexpansion
+
+For a finite nonempty family of equally likely diffeomorphisms of a closed
+manifold, the tangent and forward cotangent walks have a common criterion.
+A single block gives uniformly positive expected log growth exactly when
+the mean one-step gain is positive for every stationary probability on
+the corresponding unit bundle. The proofs use a continuous length on
+the bundle and diffeomorphisms of class at least C¹.
+
+- [`EOA.closed_expanding_iff_stationary`](EOA/ClosedCriterion.lean) uses the
+  manifold derivative and the topology of the tangent bundle.
+- [`EOA.closed_coexpanding_iff_stationary`](EOA/ClosedCotangent.lean) uses
+  the inverse transpose along the forward orbit. The pairing with a
+  transported tangent vector stays constant.
+- [`EOA.Torus.coexpansion_open_dense`](EOA/TorusCorollary.lean) follows from
+  `TorusEoA.targetStatementAllClasses` for the same fair conservative pair
+  and regularity range. In dimension two a quarter turn identifies the
+  tangent and cotangent growth bounds for area-preserving words.
+
+The general manifold statements establish criteria for a given family.
+[The density reduction](EOA/Tests.lean) takes two additional hypotheses
+about finite tests. Proving them for general manifolds remains open in
+this formalization.
+
+After the build, run `lake env lean CheckManifold.lean` to inspect these
+statements and their proof dependencies. The original `Check.lean` and
+the torus theorem statements are unchanged.
